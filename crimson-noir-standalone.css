@@ -1869,17 +1869,28 @@ body > header .top-nav--left__container .progress-bar {
 /* The banner scrolls away and the menu bars stay at the top of the screen */
 @media screen and (min-width: 768px) {
     html > body > header {
+        /* Tall enough to show the whole logo above the lights and menu */
+        --cn-bars-height: var(--cn-nav-height);
+        --cn-banner-height: max(330px, calc(16.4vw + 40px + var(--cn-bars-height)));
         position: sticky;
-        top: calc(var(--cn-nav-height) - 330px);
+        top: calc(var(--cn-bars-height) - var(--cn-banner-height));
+        min-height: var(--cn-banner-height);
+        background-size: 100% 135%, cover;
     }
 
     html > body > header:has(> .secondary-nav .breadcrumbsV2 > li) {
-        top: calc(var(--cn-nav-height) + 31px - 330px);
+        --cn-bars-height: calc(var(--cn-nav-height) + 31px);
     }
 
     /* Christmas lights hang above the menu so they scroll off with the banner */
     body > header > .dv-lights {
         order: -1;
+    }
+}
+
+@media screen and (min-width: 990px) {
+    html > body > header {
+        background-position: 0 0, center -1.3vw;
     }
 }
 
