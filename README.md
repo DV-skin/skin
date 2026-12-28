@@ -15,7 +15,7 @@ To remove it, clear the field and save.
 A darker, cleaner take on the **Dark red** theme: warm near-black background, rounded cards, softer contrast, and tidier forums, chat, profiles and rules pages.
 
 ```
-https://cdn.jsdelivr.net/gh/DV-skin/skin@v1.0/crimson-noir.css
+https://cdn.jsdelivr.net/gh/DV-skin/skin@v1.1/crimson-noir.css
 ```
 
 Theme: **Dark red**
@@ -25,7 +25,7 @@ Theme: **Dark red**
 The same skin, but the TMDB header art on torrent pages shows unblurred, with a soft shadow behind the text to keep it readable.
 
 ```
-https://cdn.jsdelivr.net/gh/DV-skin/skin@crimson-noir-clear-v1.0/crimson-noir-clear.css
+https://cdn.jsdelivr.net/gh/DV-skin/skin@v1.1/crimson-noir-clear.css
 ```
 
 Theme: **Dark red**

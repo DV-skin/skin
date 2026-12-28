@@ -758,6 +758,9 @@ a.text-bright:hover {
 
 /* Crimson Noir */
 :root {
+    /* Dark scrollbars, dropdowns and tick boxes from the browser itself */
+    color-scheme: dark;
+
     /* Palette */
     --cn-bg: #0d0a0b;
     --cn-surface-1: #161213;
@@ -780,6 +783,7 @@ a.text-bright:hover {
     --cn-radius: 14px;
     --cn-radius-sm: 10px;
     --cn-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --cn-nav-height: 55px;
 
     /* Dark-red theme base colours, retuned */
     --color-light-blue: #f07a7e;
@@ -1734,6 +1738,812 @@ abbr[title] {
 .bbcode-rendered [style*='#ff0000' i],
 .bbcode-rendered [style*='#f00;' i] {
     color: var(--cn-accent) !important;
+}
+
+/* Site header: banner, top bar and dropdowns.
+   DreadVault styles these itself after this file loads, some of it with
+   !important, so the rules here are deliberately stronger. */
+
+html > body > header {
+    border-bottom: 1px solid var(--cn-border);
+    box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.8);
+}
+
+body > header > .top-nav {
+    background: linear-gradient(to bottom, rgba(13, 10, 11, 0.72), rgba(13, 10, 11, 0.94)) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid transparent;
+    box-shadow: none;
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+}
+
+/* One thin crimson line instead of the site's glowing red bar */
+body > header > .top-nav::before {
+    display: none;
+}
+
+body > header .top-nav__site-logo {
+    color: var(--cn-accent) !important;
+    -webkit-text-fill-color: var(--cn-accent) !important;
+    text-shadow: 0 0 14px rgba(229, 72, 77, 0.35);
+}
+
+body > header .top-nav__dropdown > a,
+body > header .top-nav__icon-bar > li > a {
+    color: var(--cn-text) !important;
+    text-shadow: none;
+    border-radius: 8px;
+}
+
+body > header .top-nav__dropdown:hover > a,
+body > header .top-nav__dropdown:focus-within > a,
+body > header .top-nav__icon-bar > li > a:hover {
+    color: var(--cn-accent-hover) !important;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+body > header .top-nav__icon-bar.top-nav__icon-bar.top-nav__icon-bar.top-nav__icon-bar.top-nav__icon-bar > li > a {
+    background: transparent !important;
+}
+
+body > header .top-nav__dropdown > ul {
+    background: var(--cn-surface-2) !important;
+    border: 1px solid var(--cn-border) !important;
+    border-radius: var(--cn-radius-sm);
+    box-shadow: var(--cn-shadow-pop);
+}
+
+body > header .top-nav__dropdown > ul > li > a,
+body > header .top-nav__dropdown > ul > li > form > button {
+    color: var(--cn-text-2) !important;
+}
+
+body > header .top-nav__dropdown > ul > li > a:hover,
+body > header .top-nav__dropdown > ul > li > a:focus,
+body > header .top-nav__dropdown > ul > li > form > button:hover,
+body > header .top-nav__dropdown > ul > li > form > button:focus {
+    color: var(--cn-text) !important;
+    background: var(--cn-surface-3) !important;
+    box-shadow: none;
+}
+
+body > header .top-nav__dropdown > ul > li > a > i,
+body > header .top-nav__dropdown > ul > li > form > button > i {
+    color: var(--cn-accent);
+    background-color: var(--cn-accent-soft);
+    box-shadow: none;
+}
+
+.top-nav.top-nav .quick-search .quick-search__input.quick-search__input.quick-search__input {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--cn-border-strong) !important;
+    border-radius: var(--cn-radius-sm);
+    color: var(--cn-text) !important;
+}
+
+.top-nav.top-nav .quick-search .quick-search__input.quick-search__input.quick-search__input:focus {
+    border-color: var(--cn-accent) !important;
+    box-shadow: 0 0 0 3px var(--cn-accent-soft);
+    outline: none;
+}
+
+.top-nav.top-nav .quick-search .quick-search__input.quick-search__input::placeholder {
+    color: var(--cn-text-3) !important;
+}
+
+/* Donate tab: same pulse and badge, in the skin's red */
+body > header .dv-donate-tab,
+body > header .dv-donate-pct {
+    color: var(--cn-accent-hover) !important;
+}
+
+body > header .dv-donate-badge {
+    color: var(--cn-accent-hover) !important;
+    background: var(--cn-surface-2) !important;
+    border-color: var(--cn-accent-deep) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+
+body > header .top-nav--left__container .progress {
+    background: var(--cn-surface-3) !important;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+body > header .top-nav--left__container .progress-bar {
+    background: linear-gradient(90deg, var(--cn-accent-deep), var(--cn-accent)) !important;
+    box-shadow: none;
+}
+
+/* The menu wraps onto two rows on narrower screens */
+@media screen and (min-width: 768px) and (max-width: 1400px) {
+    :root {
+        --cn-nav-height: 75px;
+    }
+}
+
+/* The banner scrolls away and the menu bars stay at the top of the screen */
+@media screen and (min-width: 768px) {
+    html > body > header {
+        position: sticky;
+        top: calc(var(--cn-nav-height) - 330px);
+    }
+
+    html > body > header:has(> .secondary-nav .breadcrumbsV2 > li) {
+        top: calc(var(--cn-nav-height) + 31px - 330px);
+    }
+
+    /* Christmas lights hang above the menu so they scroll off with the banner */
+    body > header > .dv-lights {
+        order: -1;
+    }
+}
+
+.special-event-alert {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--cn-border);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.special-event-alert strong {
+    color: var(--cn-text);
+    font-weight: 600;
+}
+
+/* Homepage event bars (Blood Vault, The Dread Hunt) */
+
+.page__home .dv-bvb,
+.page__home a[href$='/dread-hunt'][style] {
+    padding: 12px 18px !important;
+    border: 1px solid var(--cn-border) !important;
+    border-radius: var(--cn-radius) !important;
+    background: linear-gradient(100deg, var(--cn-surface-1) 55%, #251315) !important;
+    box-shadow: var(--cn-shadow);
+    color: var(--cn-text-2) !important;
+    transition: border-color 150ms ease;
+}
+
+.page__home .dv-bvb:hover,
+.page__home a[href$='/dread-hunt'][style]:hover {
+    border-color: rgba(229, 72, 77, 0.5) !important;
+}
+
+.page__home .dv-bvb .dv-bvb-title,
+.page__home a[href$='/dread-hunt'][style] > b {
+    color: var(--cn-accent-hover) !important;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.page__home .dv-bvb .dv-bvb-num,
+.page__home a[href$='/dread-hunt'][style] > b + span {
+    color: var(--cn-amber) !important;
+    font-size: 14px;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.page__home .dv-bvb .dv-bvb-bar {
+    height: 8px;
+    border: none;
+    border-radius: 999px;
+    background: var(--cn-surface-3);
+}
+
+.page__home .dv-bvb .dv-bvb-fill {
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cn-accent-deep), var(--cn-accent));
+    box-shadow: none;
+}
+
+.page__home .dv-bvb .dv-bvb-cta {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 9px;
+    background: var(--cn-accent);
+    font-weight: 600;
+    text-transform: none;
+}
+
+.page__home .dv-bvb:hover .dv-bvb-cta {
+    background: var(--cn-accent-hover);
+}
+
+/* Unread labels in the forums */
+
+.topic-listing--unread .topic-listing__heading.topic-listing__heading::after,
+.subforum-listing--unread .subforum-listing__link.subforum-listing__link::after {
+    padding: 1px 7px;
+    border: none;
+    border-radius: 999px;
+    background: var(--cn-accent-soft);
+    box-shadow: none;
+    color: var(--cn-accent-hover);
+    letter-spacing: 0.06em;
+}
+
+.dv-pinned-post.dv-pinned-post {
+    border-left: 3px solid var(--cn-accent);
+}
+
+/* Tabs inside panels: the open one is the bright one */
+
+.panel__tabs {
+    border-bottom: 1px solid var(--cn-border);
+}
+
+.panel__tab {
+    background-color: transparent;
+    border-bottom: 2px solid transparent;
+    color: var(--cn-text-3);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 120ms ease;
+}
+
+.panel__tab:hover {
+    color: var(--cn-text-2);
+}
+
+.panel__tab--active,
+.panel__tab--active:hover {
+    border-bottom-color: var(--cn-accent);
+    color: var(--cn-text);
+}
+
+/* Chat: delete button stays grey until you point at it */
+
+.chatbox-message .chatbox-message__delete-button .fa.fa-trash {
+    color: var(--cn-text-3);
+    font-size: 12px;
+    transition: color 120ms ease;
+}
+
+.chatbox-message .chatbox-message__delete-button:hover .fa.fa-trash {
+    color: var(--cn-accent);
+}
+
+@media (hover: hover) {
+    .chatbox-message .chatbox-message__delete-button {
+        opacity: 0;
+        transition: opacity 120ms ease;
+    }
+
+    .chatbox-message:hover .chatbox-message__delete-button,
+    .chatbox-message .chatbox-message__delete-button:focus-visible {
+        opacity: 1;
+    }
+}
+
+/* Loading bar along the top of the page */
+
+:root:root {
+    --livewire-progress-bar-color: var(--cn-accent);
+}
+
+/* Chat settings and BBCode menus. Their stock theme is navy blue; this swaps
+   only that one, so a chat theme you picked yourself is left alone. */
+
+html[style*='--u3d-surface: #1e2738'] {
+    --u3d-bg: var(--cn-bg) !important;
+    --u3d-surface: var(--cn-surface-1) !important;
+    --u3d-surface2: var(--cn-surface-3) !important;
+    --u3d-border: var(--cn-border-strong) !important;
+    --u3d-text: var(--cn-text) !important;
+    --u3d-muted: var(--cn-text-2) !important;
+    --u3d-link: var(--cn-accent-hover) !important;
+    --u3d-link-hover: #ff9295 !important;
+}
+
+html[style*='--u3d-surface: #1e2738'] #bbCodeDropdownMenu {
+    background: var(--cn-surface-2);
+}
+
+html[style*='--u3d-surface: #1e2738'] .u3d-textarea {
+    background: var(--cn-bg);
+}
+
+html[style*='--u3d-surface: #1e2738'] .u3d-btn:hover,
+html[style*='--u3d-surface: #1e2738'] #settingsPanel .slider {
+    background-color: var(--cn-border-strong);
+}
+
+html[style*='--u3d-surface: #1e2738'] #settingsPanel .switch input:checked + .slider {
+    background-color: var(--cn-accent);
+}
+
+#chatbox_header #settingsPanel {
+    font-family: var(--cn-font);
+}
+
+/* Titles that ask for the system font by name */
+
+.meta__title,
+.meta__heading,
+.meta-chip__name,
+.meta-chip__value,
+.torrent__name,
+.torrent-search--grouped__title-name,
+.torrent-search--grouped__directors,
+.torrent-search--grouped__genres,
+.torrent-search--grouped__genre,
+.torrent-search--grouped__plot {
+    font-family: var(--cn-font);
+}
+
+/* Panels: no empty strip between the heading and what comes first */
+
+.panel__body > .form:first-child {
+    padding-top: 0;
+}
+
+.panel__body > p:first-child,
+.panel__body > ul:first-child {
+    margin-top: 0;
+}
+
+.panel__body > .dv-permissions {
+    padding: 0;
+}
+
+.panel__body .form__group--horizontal > .form__button {
+    justify-content: center;
+    margin: 5px 0;
+}
+
+.forum-search-bar .form__group--horizontal {
+    grid-template-columns: 1fr auto;
+}
+
+.forum-search-bar .form__group--horizontal > .form__button {
+    align-self: stretch;
+    margin: 0;
+    padding: 0 28px;
+}
+
+/* Side buttons are outlined, so solid red is left for the main action
+   (Subscribe, New message) */
+
+.page__topic--show .sidebar2 > aside .form__button--filled:not(form[action*='/subscriptions'] *),
+:is(.page__user-conversation--index, .page__user-notification--index) .sidebar2 > aside form .form__button--filled,
+form[action$='/topic-reads'] .form__button--filled {
+    border: 1px solid var(--cn-border-strong);
+    background: transparent;
+    color: var(--cn-text);
+}
+
+.page__topic--show .sidebar2 > aside .form__button--filled:not(form[action*='/subscriptions'] *):hover,
+:is(.page__user-conversation--index, .page__user-notification--index) .sidebar2 > aside form .form__button--filled:hover,
+form[action$='/topic-reads'] .form__button--filled:hover {
+    background: var(--cn-surface-3);
+    box-shadow: none;
+}
+
+:is(.page__topic--show, .page__user-conversation--index, .page__user-notification--index) .sidebar2 > aside form:not([action*='/subscriptions']):has(input[value='DELETE']) .form__button--filled.form__button--filled {
+    border-color: rgba(229, 72, 77, 0.4);
+    color: var(--cn-accent-hover);
+}
+
+/* Requests, inbox and notifications: names are light, red on hover */
+
+:is(.page__request--index, .page__user-conversation--index, .page__user-notification--index) .data-table td > a {
+    color: var(--cn-text);
+}
+
+:is(.page__request--index, .page__user-conversation--index, .page__user-notification--index) .data-table td > a:hover {
+    color: var(--cn-accent-hover);
+}
+
+/* Image upload button beside BBCode boxes */
+
+.imgbb-container .imgbb-button.imgbb-button {
+    border: 1px solid var(--cn-border-strong);
+    border-radius: 9px;
+    background: var(--cn-surface-3);
+    color: var(--cn-text);
+}
+
+.imgbb-container .imgbb-button.imgbb-button:hover {
+    border-color: #5a4a4b;
+}
+
+.footer .top-nav__site-logo.top-nav__site-logo {
+    color: var(--cn-accent) !important;
+    -webkit-text-fill-color: var(--cn-accent) !important;
+    text-shadow: none;
+}
+
+/* Grouped torrents: the film title is red, release names are not */
+
+.torrent-search--grouped__name.torrent-search--grouped__name a {
+    color: var(--cn-text);
+}
+
+.torrent-search--grouped__directors .torrent-search--grouped__director {
+    color: var(--cn-text-2);
+}
+
+.torrent-search--grouped__name.torrent-search--grouped__name a:hover,
+.torrent-search--grouped__directors .torrent-search--grouped__director:hover {
+    color: var(--cn-accent-hover);
+}
+
+/* Torrent page: dark discs behind icons, light ones kept for company logos */
+
+.meta-chip .meta-chip__icon,
+.meta-chip:hover .meta-chip__icon {
+    background: var(--cn-surface-3);
+    color: var(--cn-accent-hover);
+}
+
+.meta-chip .meta-chip__image {
+    border-color: var(--cn-border-strong);
+    background: var(--cn-surface-3);
+}
+
+.meta-chip .meta-chip__image[style*='scale-down'] {
+    border-color: #ddd5d5;
+    background: #ddd5d5;
+}
+
+/* Event pages: Blood Vault, Dread Hunt, Collectibles, Wrapped */
+
+.dv-vault-page .dv-bv-hero,
+.dv-dh .dv-dh-hero,
+.dv-collectibles .dv-collectibles-hero,
+article .wr-head {
+    border: 1px solid var(--cn-border);
+    background:
+        radial-gradient(circle at 85% 40%, rgba(143, 29, 34, 0.38), transparent 45%),
+        var(--cn-surface-1);
+    box-shadow: none;
+}
+
+.dv-vault-page .dv-bv-hero,
+.dv-dh .dv-dh-hero,
+.dv-collectibles .dv-collectibles-hero {
+    border-radius: var(--cn-radius) var(--cn-radius) 0 0;
+}
+
+article .wr-head,
+article .wr-banner {
+    border-color: var(--cn-border);
+    border-radius: var(--cn-radius);
+}
+
+.dv-vault-page .dv-bv-title,
+.dv-dh .dv-dh-title,
+.dv-collectibles .dv-collectibles-title {
+    color: var(--cn-text);
+    font-weight: 700;
+    letter-spacing: 0;
+    text-shadow: none;
+}
+
+.dv-vault-page .dv-bv-sub,
+.dv-dh .dv-dh-sub,
+.dv-collectibles .dv-collectibles-subtitle,
+.dv-vault-page .dv-bv-stagetext {
+    color: var(--cn-accent-hover);
+    font-weight: 600;
+}
+
+.dv-vault-page .dv-bv-desc,
+.dv-dh .dv-dh-desc,
+.dv-collectibles .dv-collectibles-description {
+    color: var(--cn-text-2);
+}
+
+.dv-vault-page .dv-bv-section,
+.dv-dh .dv-dh-sec,
+.dv-collectibles .dv-section {
+    border: 1px solid var(--cn-border);
+    border-top: none;
+    background: var(--cn-surface-1);
+}
+
+.dv-vault-page .dv-bv-section:last-child,
+.dv-dh .dv-dh-sec:last-child,
+.dv-collectibles .dv-section:last-child {
+    border-radius: 0 0 var(--cn-radius) var(--cn-radius);
+}
+
+.dv-vault-page .dv-bv-heading,
+.dv-dh .dv-dh-h,
+.dv-collectibles .dv-section-title {
+    color: var(--cn-text);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.dv-vault-page .dv-bv-heading::before,
+.dv-dh .dv-dh-h::before,
+.dv-collectibles .dv-section-title::before {
+    color: var(--cn-accent);
+}
+
+.dv-vault-page .dv-bv-info,
+.dv-dh .dv-dh-box,
+.dv-collectibles .dv-collectibles-info,
+.dv-collectibles .dv-footer-warning {
+    border: 1px solid rgba(229, 72, 77, 0.28);
+    border-radius: var(--cn-radius-sm);
+    background: rgba(229, 72, 77, 0.06);
+    color: var(--cn-text-2);
+}
+
+.dv-dh .dv-dh-stat,
+.dv-collectibles .dv-collectible-price,
+.dv-collectibles .dv-collectible-card,
+article .wr-card {
+    border: 1px solid var(--cn-border);
+    border-radius: var(--cn-radius-sm);
+    background: var(--cn-surface-2);
+}
+
+.dv-collectibles .dv-collectible-price {
+    background: var(--cn-surface-3);
+}
+
+.dv-collectibles .dv-collectible-card:hover {
+    border-color: rgba(229, 72, 77, 0.5);
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+}
+
+.dv-collectibles .dv-collectible-card.dv-collectible-card--deal {
+    border-color: var(--cn-amber);
+}
+
+article .wr-card.wr-hero {
+    border-color: rgba(229, 72, 77, 0.5);
+}
+
+.dv-dh .dv-dh-stat small {
+    color: var(--cn-text-3);
+    letter-spacing: 0.06em;
+}
+
+.dv-dh .dv-dh-stat b,
+.dv-collectibles .dv-collectible-price,
+.dv-vault-page .dv-bv-numbers,
+.dv-vault-page .dv-bv-max b,
+.dv-vault-page .dv-bv-table td.amt {
+    color: var(--cn-amber);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.dv-vault-page .dv-vessel {
+    border-color: var(--cn-border-strong);
+    background: var(--cn-bg);
+}
+
+.dv-vault-page .dv-vessel-blood {
+    background: linear-gradient(180deg, var(--cn-accent), var(--cn-accent-deep));
+}
+
+.dv-vault-page .dv-vessel-pct {
+    font-weight: 700;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.dv-vault-page .dv-bv-table th,
+.dv-vault-page .dv-bv-table td {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dv-dh .dv-dh-list li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dv-vault-page .dv-bv-btn:not([disabled]),
+.dv-dh .dv-dh-btn:not(.alt):not([disabled]),
+.dv-collectibles .dv-purchase {
+    border: none;
+    border-radius: 9px;
+    background: var(--cn-accent);
+    box-shadow: none;
+    font-weight: 600;
+    text-transform: none;
+    transition: background-color 150ms ease;
+}
+
+.dv-vault-page .dv-bv-btn:not([disabled]):hover,
+.dv-dh .dv-dh-btn:not(.alt):not([disabled]):hover,
+.dv-collectibles .dv-purchase:hover {
+    background: var(--cn-accent-hover);
+}
+
+.dv-dh .dv-dh-btn.alt,
+.dv-vault-page .dv-bv-quick {
+    border: 1px solid var(--cn-border-strong);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--cn-text);
+    font-weight: 600;
+    text-transform: none;
+}
+
+.dv-dh .dv-dh-btn.alt:hover,
+.dv-vault-page .dv-bv-quick:hover {
+    background: var(--cn-surface-3);
+}
+
+.dv-vault-page .dv-bv-input,
+.dv-dh select,
+.dv-dh input[type='number'],
+article .wr-text {
+    padding: 8px 10px;
+    border: 1px solid var(--cn-border-strong);
+    border-radius: 9px;
+    background-color: var(--cn-bg);
+    color: var(--cn-text);
+}
+
+.dv-vault-page.dv-vault-page,
+.dv-dh.dv-dh,
+.dv-collectibles.dv-collectibles {
+    margin: 0;
+}
+
+.dv-vault-page .dv-bv-hero::after,
+.dv-collectibles .dv-collectibles-hero::after {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(229, 72, 77, 0.55), transparent);
+}
+
+.dv-dh .dv-dh-hero .dv-dh-desc,
+.dv-dh .dv-dh-box {
+    margin-top: 14px;
+}
+
+.dv-vault-page .dv-bv-info strong,
+.dv-vault-page .dv-bv-desc strong,
+.dv-collectibles .dv-collectibles-info strong,
+.dv-collectibles .dv-footer-warning strong {
+    color: var(--cn-accent-hover) !important;
+}
+
+.dv-collectibles .dv-owned,
+.dv-collectibles .dv-not-enough {
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+/* Donate page */
+
+.donation-packages .donation-package__wrapper {
+    border: 1px solid var(--cn-border);
+    border-radius: var(--cn-radius);
+    background: var(--cn-surface-2);
+    box-shadow: none;
+}
+
+.donation-packages .donation-package__wrapper:hover {
+    border-color: rgba(229, 72, 77, 0.5);
+}
+
+.donation-package.donation-package .donation-package__name {
+    color: var(--cn-accent-hover) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0;
+    text-shadow: 0 0 18px rgba(229, 72, 77, 0.3);
+}
+
+.donation-package.donation-package .donation-package__name--lifetime {
+    color: var(--cn-amber) !important;
+    text-shadow: 0 0 18px rgba(245, 181, 68, 0.3);
+}
+
+/* Stats page */
+
+.dv-stats .dv-st {
+    border: 1px solid var(--cn-border);
+    border-radius: var(--cn-radius);
+    background:
+        radial-gradient(circle at 0 0, rgba(143, 29, 34, 0.22), transparent 55%),
+        var(--cn-surface-1);
+    box-shadow: var(--cn-shadow);
+}
+
+.dv-stats .dv-st::before {
+    display: none;
+}
+
+.dv-stats .dv-st__icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    border: none;
+    border-radius: 10px;
+    background: var(--cn-accent-soft);
+    box-shadow: none;
+    color: var(--cn-accent);
+    font-size: 17px;
+}
+
+.dv-stats .dv-st__title {
+    color: var(--cn-text);
+    font-family: var(--cn-font);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-shadow: none;
+    text-transform: none;
+}
+
+.dv-stats .dv-st__sub {
+    color: var(--cn-accent-hover);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.dv-stats .dv-row {
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.dv-stats .dv-row__k i {
+    color: var(--cn-text-3);
+}
+
+.dv-stats .dv-row__v {
+    color: var(--cn-text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.dv-stats .dv-row--sm .dv-row__v {
+    font-size: 13px;
+}
+
+.dv-stats .dv-up {
+    color: var(--cn-green) !important;
+}
+
+.dv-stats .dv-down {
+    color: var(--cn-accent) !important;
+}
+
+.dv-stats .dv-big {
+    border: 1px solid rgba(229, 72, 77, 0.28);
+    border-radius: var(--cn-radius-sm);
+    background: rgba(229, 72, 77, 0.07);
+    box-shadow: none;
+}
+
+.dv-stats .dv-big__k,
+.dv-stats .dv-col__tag {
+    font-family: var(--cn-font);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.dv-stats .dv-big__v {
+    font-size: 26px;
+    font-weight: 700;
+    text-shadow: none;
+}
+
+.dv-stats .dv-col__tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--cn-accent-soft);
+    clip-path: none;
+    color: var(--cn-accent-hover);
+}
+
+.dv-stats .dv-stats__art {
+    border-color: var(--cn-border);
+    border-radius: var(--cn-radius);
 }
 
 /* Scrollbars */
