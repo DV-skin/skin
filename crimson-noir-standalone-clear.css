@@ -2074,6 +2074,18 @@ html[style*='--u3d-surface: #1e2738'] #settingsPanel .switch input:checked + .sl
     font-family: var(--cn-font);
 }
 
+/* Inter turns an x between two numbers into a multiplication sign, which
+   spoils names such as "DD 5.1 x264" */
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+    font-variant-ligatures: no-contextual;
+}
+
 /* Titles that ask for the system font by name */
 
 .meta__title,
@@ -2104,7 +2116,7 @@ html[style*='--u3d-surface: #1e2738'] #settingsPanel .switch input:checked + .sl
     padding: 0;
 }
 
-.panel__body .form__group--horizontal > .form__button {
+.panel__body .form__group--horizontal > .form__button:not(.form__button--text) {
     justify-content: center;
     margin: 5px 0;
 }
